@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulang Tahun Untuk Pacar Tersayang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite both;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-red-50 font-poppins min-h-screen">
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'love-red': '#ff4d6d',
+                        'love-pink': '#ff8fa3',
+                        'love-light': '#fff0f3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header dengan nama pacar -->
+        <header class="text-center mb-12 fade-in">
+            <div class="flex justify-center mb-4">
+                <i class="fas fa-heart text-love-red text-4xl heartbeat"></i>
+                <i class="fas fa-birthday-cake text-love-pink text-4xl mx-6 float"></i>
+                <i class="fas fa-heart text-love-red text-4xl heartbeat"></i>
+            </div>
+            <h1 class="font-dancing text-5xl md:text-6xl font-bold text-love-red mb-4">
+                Selamat Ulang Tahun
+            </h1>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2" id="namaPacar">Sayangku!</h2>
+            <p class="text-gray-600 text-lg">Hari ini adalah hari spesial untuk seseorang yang sangat berarti</p>
+        </header>
+
+        <!-- Input untuk personalisasi -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-10">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Personalisaikan Website Ini</h3>
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-gray-700 mb-2" for="inputNama">Nama Pacar Kamu</label>
+                    <input type="text" id="inputNama" placeholder="Masukkan nama pacar kamu" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-love-pink">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2" for="inputUsia">Usia ke Berapa?</label>
+                    <input type="number" id="inputUsia" placeholder="Contoh: 22" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-love-pink">
+                </div>
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2" for="inputPesan">Pesan Ucapan</label>
+                <textarea id="inputPesan" rows="3" placeholder="Tuliskan pesan ucapan untuk pacar kamu..." 
+                          class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-love-pink">Semoga di usia yang baru ini, kamu diberikan kesehatan, kebahagiaan, dan kesuksesan. Terima kasih telah menjadi bagian terindah dalam hidupku.</textarea>
+            </div>
+            <button id="updateButton" class="w-full bg-gradient-to-r from-love-red to-love-pink text-white font-bold py-3 px-4 rounded-lg hover:opacity-90 transition duration-300">
+                Perbarui Ucapan Ulang Tahun
+            </button>
+        </section>
+
+        <!-- Konten utama -->
+        <main class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Pesan ucapan -->
+            <section class="bg-love-light rounded-2xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-quote-left text-love-pink text-2xl mr-3"></i>
+                    <h3 class="text-2xl font-bold text-gray-800">Ucapan Untukmu</h3>
+                </div>
+                <div class="mb-6">
+                    <p class="text-gray-700 text-lg leading-relaxed" id="pesanUcapan">
+                        Semoga di usia yang baru ini, kamu diberikan kesehatan, kebahagiaan, dan kesuksesan. Terima kasih telah menjadi bagian terindah dalam hidupku.
+                    </p>
+                </div>
+                <div class="text-right">
+                    <p class="font-dancing text-2xl text-love-red" id="namaPacarUcapan">Sayangku!</p>
+                    <p class="text-gray-600" id="usiaPacar">Usia ke-<span id="usiaAngka">22</span> tahun</p>
+                </div>
+            </section>
+
+            <!-- Foto dan countdown -->
+            <section class="bg-white rounded-2xl shadow-lg p-6">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Foto Kenangan</h3>
+                    <div class="bg-gradient-to-br from-pink-100 to-red-100 h-64 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-heart text-love-pink text-6xl"></i>
+                        <p class="ml-4 text-gray-600">Foto kalian berdua</p>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-2 text-center">Unggah foto favorit kalian di sini</p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-love-red to-love-pink text-white rounded-xl p-5">
+                    <h3 class="text-xl font-bold mb-3">Sudah Bersama Selama</h3>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-white/20 rounded-lg p-3">
+                            <p class="text-3xl font-bold" id="tahunCount">0</p>
+                            <p class="text-sm">Tahun</p>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-3">
+                            <p class="text-3xl font-bold" id="bulanCount">0</p>
+                            <p class="text-sm">Bulan</p>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-3">
+                            <p class="text-3xl font-bold" id="hariCount">0</p>
+                            <p class="text-sm">Hari</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Galeri kenangan -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Kenangan Indah Bersamamu</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-pink-50 rounded-xl p-4 text-center h-40 flex flex-col items-center justify-center">
+                    <i class="fas fa-star text-yellow-400 text-3xl mb-2"></i>
+                    <p class="font-bold text-gray-800">Pertama Bertemu</p>
+                    <p class="text-gray-600 text-sm">Hari yang tak terlupakan</p>
+                </div>
+                <div class="bg-red-50 rounded-xl p-4 text-center h-40 flex flex-col items-center justify-center">
+                    <i class="fas fa-music text-purple-500 text-3xl mb-2"></i>
+                    <p class="font-bold text-gray-800">Lagu Kita</p>
+                    <p class="text-gray-600 text-sm">Lagu yang punya cerita</p>
+                </div>
+                <div class="bg-pink-50 rounded-xl p-4 text-center h-40 flex flex-col items-center justify-center">
+                    <i class="fas fa-camera text-green-500 text-3xl mb-2"></i>
+                    <p class="font-bold text-gray-800">Foto Favorite</p>
+                    <p class="text-gray-600 text-sm">Momen terindah kita</p>
+                </div>
+                <div class="bg-red-50 rounded-xl p-4 text-center h-40 flex flex-col items-center justify-center">
+                    <i class="fas fa-gift text-love-red text-3xl mb-2"></i>
+                    <p class="font-bold text-gray-800">Hadiah Spesial</p>
+                    <p class="text-gray-600 text-sm">Kejutan untukmu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist dan pesan rahasia -->
+        <section class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Wishlist -->
+            <div class="bg-love-light rounded-2xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Harapan Untuk Tahun Ini</h3>
+                <ul class="space-y-3" id="wishlist">
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Kesehatan yang selalu terjaga</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Kebahagiaan yang tak terhingga</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Kesuksesan dalam segala hal</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Cinta kita yang semakin kuat</span>
+                    </li>
+                </ul>
+                <div class="mt-6">
+                    <input type="text" id="newWish" placeholder="Tambah harapan..." 
+                           class="w-full p-3 border border-gray-300 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-love-pink">
+                    <button id="addWishButton" class="bg-love-red text-white font-bold py-2 px-4 rounded-lg hover:opacity-90 transition duration-300">
+                        Tambah Harapan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pesan rahasia -->
+            <div class="bg-gradient-to-br from-love-red to-love-pink rounded-2xl shadow-lg p-6 text-white">
+                <h3 class="text-2xl font-bold mb-4">Pesan Rahasia Untukmu</h3>
+                <p class="mb-6">Klik tombol di bawah untuk membaca pesan rahasia yang hanya untukmu</p>
+                <button id="secretButton" class="bg-white text-love-red font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition duration-300">
+                    Buka Pesan Rahasia
+                </button>
+                <div id="secretMessage" class="mt-6 hidden bg-white/20 rounded-xl p-4">
+                    <p class="font-dancing text-2xl mb-3">Untuk Pacar Tersayang,</p>
+                    <p class="mb-3">Setiap hari bersamamu adalah anugerah terindah dalam hidupku. Terima kasih telah membuat hidupku lebih berarti dan penuh warna.</p>
+                    <p class="text-right font-bold">Dengan cinta,<br><span id="secretName">Kekasihmu</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-600 py-6 border-t border-gray-200">
+            <p class="mb-2">Dibuat dengan <i class="fas fa-heart text-love-red mx-1"></i> untuk ulang tahun spesial</p>
+            <p>© <span id="currentYear"></span> - Website Ulang Tahun Romantis</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Inisialisasi variabel
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tahun di footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Hitung berapa lama sudah bersama (default: 1 tahun, 3 bulan, 15 hari)
+            updateTogetherTime();
+            
+            // Event listener untuk tombol update
+            document.getElementById('updateButton').addEventListener('click', updateBirthdayWish);
+            
+            // Event listener untuk tombol tambah wishlist
+            document.getElementById('addWishButton').addEventListener('click', addWishlist);
+            
+            // Event listener untuk input newWish (Enter key)
+            document.getElementById('newWish').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addWishlist();
+                }
+            });
+            
+            // Event listener untuk tombol pesan rahasia
+            document.getElementById('secretButton').addEventListener('click', toggleSecretMessage);
+            
+            // Animasi untuk elemen tertentu
+            animateHearts();
+        });
+        
+        // Fungsi untuk menghitung berapa lama sudah bersama
+        function updateTogetherTime() {
+            // Default: sudah bersama 1 tahun, 3 bulan, 15 hari
+            // Dalam aplikasi nyata, ini bisa dihitung dari tanggal mulai hubungan
+            document.getElementById('tahunCount').textContent = 1;
+            document.getElementById('bulanCount').textContent = 3;
+            document.getElementById('hariCount').textContent = 15;
+        }
+        
+        // Fungsi untuk memperbarui ucapan ulang tahun
+        function updateBirthdayWish() {
+            const namaInput = document.getElementById('inputNama').value;
+            const usiaInput = document.getElementById('inputUsia').value;
+            const pesanInput = document.getElementById('inputPesan').value;
+            
+            // Update nama di berbagai tempat
+            if (namaInput.trim() !== '') {
+                document.getElementById('namaPacar').textContent = namaInput;
+                document.getElementById('namaPacarUcapan').textContent = namaInput;
+                document.getElementById('secretName').textContent = namaInput;
+            }
+            
+            // Update usia
+            if (usiaInput.trim() !== '') {
+                document.getElementById('usiaAngka').textContent = usiaInput;
+            }
+            
+            // Update pesan ucapan
+            if (pesanInput.trim() !== '') {
+                document.getElementById('pesanUcapan').textContent = pesanInput;
+            }
+            
+            // Tampilkan notifikasi
+            showNotification('Ucapan ulang tahun telah diperbarui!');
+        }
+        
+        // Fungsi untuk menambah wishlist
+        function addWishlist() {
+            const newWishInput = document.getElementById('newWish');
+            const newWish = newWishInput.value.trim();
+            
+            if (newWish === '') {
+                showNotification('Harap isi harapan terlebih dahulu!', 'error');
+                return;
+            }
+            
+            // Buat elemen li baru
+            const wishlist = document.getElementById('wishlist');
+            const newItem = document.createElement('li');
+            newItem.className = 'flex items-center';
+            newItem.innerHTML = `
+                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                <span>${newWish}</span>
+            `;
+            
+            // Tambahkan ke wishlist
+            wishlist.appendChild(newItem);
+            
+            // Reset input
+            newWishInput.value = '';
+            
+            // Tampilkan notifikasi
+            showNotification('Harapan baru telah ditambahkan!');
+        }
+        
+        // Fungsi untuk menampilkan/sembunyikan pesan rahasia
+        function toggleSecretMessage() {
+            const secretMessage = document.getElementById('secretMessage');
+            const secretButton = document.getElementById('secretButton');
+            
+            if (secretMessage.classList.contains('hidden')) {
+                secretMessage.classList.remove('hidden');
+                secretMessage.classList.add('fade-in');
+                secretButton.textContent = 'Tutup Pesan Rahasia';
+                
+                // Tambahkan efek konfeti sederhana
+                createConfetti();
+            } else {
+                secretMessage.classList.add('hidden');
+                secretButton.textContent = 'Buka Pesan Rahasia';
+            }
+        }
+        
+        // Fungsi untuk membuat efek konfeti sederhana
+        function createConfetti() {
+            const confettiContainer = document.querySelector('body');
+            const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#ffccd5'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '0.8';
+                confetti.style.zIndex = '9999';
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Animasi konfeti jatuh
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Hapus elemen setelah animasi selesai
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'success') {
+            // Buat elemen notifikasi
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transform transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            // Tambahkan ke body
+            document.body.appendChild(notification);
+            
+            // Hilangkan notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Fungsi untuk animasi hati
+        function animateHearts() {
+            const heartsContainer = document.querySelector('header');
+            
+            // Tambahkan beberapa hati animasi
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart text-love-pink opacity-30"></i>';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + 'px';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animation = `float ${3 + Math.random() * 5}s ease-in-out infinite`;
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.zIndex = '0';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
